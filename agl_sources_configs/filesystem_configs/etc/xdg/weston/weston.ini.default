@@ -1,0 +1,20 @@
+[core]
+backend=rdp-backend.so
+require-input=false
+idle-time=0
+modules=systemd-notify.so
+activate-by-default=false
+
+[rdp]
+tls-key=/etc/xdg/weston/server.key
+tls-cert=/etc/xdg/weston/server.crt
+# change width/height for demo
+width=960
+height=540
+
+# transform not working in weston10
+#transform=rotate-90
+
+[shell-client-ext]
+command=/usr/lib/agl-compositor/agl-shell-grpc-server
+
