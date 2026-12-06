@@ -1,0 +1,10 @@
+{
+  "telemetry_port": 5000,
+  "supervisor_host": "192.168.1.5",
+  "supervisor_port": 46002,
+  "supervisor_token": "111111111111111111111",
+  "supervisor_transport": "shared_memory",
+  "shared_memory_name": "shmem_adas",
+  "shared_memory_factory_paddr": "0x1c050000",
+  "shared_memory_interrupt": 38
+}

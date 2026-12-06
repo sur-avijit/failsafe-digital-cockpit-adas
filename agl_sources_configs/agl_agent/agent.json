@@ -1,0 +1,10 @@
+{
+  "host_ip": "192.168.1.5",
+  "heartbeat_port": 46000,
+  "auth_token": "22222222222222222222222",
+  "heartbeat_interval_seconds": 2,
+  "connect_timeout_seconds": 2,
+  "retry_interval_seconds": 2,
+  "allow_guest_shutdown": true,
+  "shutdown_delay_seconds": 2
+}
