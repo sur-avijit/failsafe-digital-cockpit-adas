@@ -1,0 +1,17 @@
+[Unit]
+Description=AGL Host Supervisor Heartbeat Agent v0.1
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/agl-agent/agl_agent.py /etc/agl-agent/agent.json
+Restart=always
+RestartSec=2
+User=root
+Group=root
+KillSignal=SIGTERM
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

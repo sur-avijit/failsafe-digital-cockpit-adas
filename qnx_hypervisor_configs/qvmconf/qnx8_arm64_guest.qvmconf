@@ -1,0 +1,93 @@
+#
+# Copyright 2026 The Uncrashable Digital Cockpit & ADAS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0.
+# You may not use this file except in compliance with the License.
+# You may obtain a copy of the License at:
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+
+# QNX guest configuration on an ARM QNX Hypervisor system.
+
+system qnx-guest-1
+
+ram 0x80000000,1024M
+
+# Add a 'cpu' for each virtual CPU that the guest will have
+cpu cluster _cpu-1
+
+
+# Here, qvm will look for this IFS in your current working folder.
+load /var/guests/qnx8_arm64_vm/ifs.bin
+
+# RP1 GPIO register window
+pass
+        loc mem:0x1f000d0000,0x2c000,rwn=0x1f000d0000
+
+# RP1 I2C1 controller
+pass
+        loc mem:0x1f00074000,0x1000,rwn=0x1f00074000
+        intr gic:39=168
+
+vdev gic version 2
+
+#UART
+vdev pl011
+        # virtio-console, qvm stdout
+        hostdev >-
+        loc 0x1c090000
+        intr gic:37
+
+# Use virtio as the main console
+vdev virtio-console
+        loc 0x20000000
+        intr gic:42
+
+# Shared memory virtual device
+vdev shmem
+        loc 0x1c050000 intr
+        gic:38
+        create shmem_adas,0x1000
+
+# guest to host network device 
+vdev virtio-net
+        loc 0x1c0c0000
+        intr gic:40
+        mac 02:00:00:00:60:01 
+        peer /dev/vdevpeers/vp0
+        #Refer to documentation to choose an appropriate value here
+        #peerfeats 0x00007fc3 # E.g. Turn on all allowed virtio feature bits
+        peerfeats 0x000019c3
+        name guest_to_host
+
+#network device that connects to a 2nd guest with system name 'agl-guest-2'
+vdev virtio-net
+        loc 0x20040000
+        intr gic:43
+        mac 02:00:00:00:60:02 
+        peer /dev/qvm/agl-guest-2/guest_to_guest
+        #Refer to documentation to choose an appropriate value here
+        #peerfeats 0x00007fc3 # E.g. Turn on all allowed virtio feature bits
+        peerfeats 0x000019c3
+        name guest_to_guest
+
+
+# block device using devb-ram in the host
+vdev virtio-blk
+        loc 0x1c0d0000
+        intr gic:41
+        hostdev /var/guests/qnx8_arm64_vm/disk-qvm
+	       #Name given here so that pidin threads output will be easier to read
+	       name virtio-blk_qvmdisk0
+
+
+# SP805 watchdog (to use see /scripts/watchdog-start.sh in guest)
+vdev wdt-sp805
+        loc 0x1c0f0000
+
+# Guest SMMU
+vdev smmu
+

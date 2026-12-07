@@ -1,0 +1,65 @@
+#
+# Copyright 2026 The Uncrashable Digital Cockpit & ADAS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0.
+# You may not use this file except in compliance with the License.
+# You may obtain a copy of the License at:
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+
+#AGL guest VM conf file
+
+system agl-guest-2
+
+ram 0x80000000,3072M
+
+cpu cluster _cpu-2
+cpu cluster _cpu-3
+
+load /var/guests/agl_rdp_arm64_vm/Image-6.6.123.bin
+
+cmdline "console=ttyAMA0 earlycon=pl011,0x1c090000 root=/dev/vda rw"
+
+vdev gic version 2
+
+#UART
+vdev pl011
+        # Since we are using virtio-console, point the PL011 at qvm stdout, so we can still see
+        # startup driver output (startup uses the PL011)
+        hostdev >-
+        loc 0x1c090000
+        intr gic:37
+
+# Use virtio as the main console
+vdev virtio-console
+        loc 0x20000000
+        intr gic:42
+
+# Network device that connects to qnx guest with system name 'qnx-guest-1'
+vdev virtio-net
+        loc 0x20040000
+        intr gic:43
+        mac 02:00:00:00:50:02 
+        peer /dev/qvm/qnx-guest-1/guest_to_guest
+        #Refer to documentation to choose an appropriate value here
+        peerfeats 0x000019c3 
+        name guest_to_guest
+
+# network device that connects to the host.
+vdev virtio-net
+        loc 0x1c0c0000
+        intr gic:40
+        mac 02:00:00:00:50:01 
+        peer /dev/vdevpeers/vp1
+        #Refer to documentation to choose an appropriate value here
+        peerfeats 0x000019c3 
+        name guest_to_host
+
+vdev virtio-blk
+        loc 0x1c0d0000
+        intr gic:41
+        hostdev /var/guests/agl_rdp_arm64_vm/agl-ivi-demo-flutter-virtio-aarch64.rootfs.ext4
+# 
