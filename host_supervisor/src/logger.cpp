@@ -20,8 +20,12 @@ void logline(const std::string& level,
     time_t t = time(NULL); 
     char stamp[40]; 
     tm* pt = localtime(&t);
-    if(pt) { strftime(stamp,sizeof(stamp),"%Y-%m-%d %H:%M:%S",pt); }
-    else { strcpy(stamp,"time-unknown"); }
+    if(pt) { 
+        strftime(stamp,sizeof(stamp),"%Y-%m-%d %H:%M:%S",pt); 
+    }
+    else { 
+        strcpy(stamp,"time-unknown"); 
+    }
     
     std::string line = "["+std::string(stamp)+"] ["+level+"] "+msg;
     std::cout<<line<<std::endl;

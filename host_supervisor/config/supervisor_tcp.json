@@ -22,7 +22,7 @@
   "heartbeat_stale_seconds": 6,
   "socket_timeout_seconds": 3,
   "agl_shutdown_timeout_seconds": 30, 
-  "agl_startup_timeout_seconds": 90,
+  "agl_startup_timeout_seconds": 60,
   "listen_backlog": 8,
   "qvm_monitor_interval_seconds": 2,
   "cockpit_status_stale_seconds": 10,
@@ -30,8 +30,8 @@
   "agl_qvm_config": "/var/guests/agl_rdp_arm64_vm/agl_guest.qvmconf",
   "qnx_qvm_config": "/var/guests/qnx8_arm64_vm/qnx8_arm64_guest.qvmconf",
   "log_file": "/var/log/host_supervisor.log",
-  "agl_combined_failure_grace_seconds": 300, 
-  "agl_restart_cooldown_seconds": 300,
-  "agl_restart_state_file": "/var/guests/host_supervisor_v0_8_restart.state",
-  "agl_restart_lock_file": "/var/guests/host_supervisor_v0_8_restart.lock"
+  "agl_combined_failure_grace_seconds": 90, 
+  "agl_restart_cooldown_seconds": 60,
+  "agl_restart_state_file": "/var/guests/host_supervisor_restart.state",
+  "agl_restart_lock_file": "/var/guests/host_supervisor_restart.lock"
 }

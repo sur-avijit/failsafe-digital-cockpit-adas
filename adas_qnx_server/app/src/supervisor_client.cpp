@@ -253,7 +253,7 @@ void publishGuestSharedMemoryStatus(const char* token,
   if (!g_guestShm.initialized || !g_guestShm.mySlot) {
      return;
   }
-  char message[GUEST_SHM_SLOT_BYTES_V50]{}
+  char message[GUEST_SHM_SLOT_BYTES_V50]{};
   
   const int n = std::snprintf(message, sizeof(message),
       GUEST_SHM_STATUS_PREFIX "%c%s%c%s",

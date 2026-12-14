@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-# Build ADAS QNX Server v1.1
+# Build ADAS QNX Server
 
 QCC=${QCC:-qcc}
 QXX=${QXX:-q++}
@@ -14,9 +14,11 @@ cd "$ROOT"
 # The VL53L1X core and QNX platform adapter are maintained alongside the
 # application source tree. Check your BSP_SHMEM_DIR and update accordingly
 VL53_ROOT=${VL53_ROOT:-$ROOT}
-BSP_SHMEM_DIR=${BSP_SHMEM_DIR:-/media/avijit/1AF632C0F6329C47/QNX_SDP8.0/bsp/BSP_hyp-guest-arm_be-800_SVN1018940_JBN323/src/apps/hypervisor/demos/shmem-guest}
+#BSP_SHMEM_DIR=${BSP_SHMEM_DIR:-/media/avijit/1AF632C0F6329C47/QNX_SDP8.0/bsp/BSP_hyp-guest-arm_be-800_SVN1018940_JBN323/src/apps/hypervisor/demos/shmem-guest}
 
-BUILD_DIR="$ROOT/build/adas_v1_1"
+BSP_SHMEM_DIR="${BSP_SHMEM_DIR:-${QNX_SDP_DIR}/bsp/BSP_hyp-guest-arm_be-800_SVN1018940_JBN323/src/apps/hypervisor/demos/shmem-guest}"
+
+BUILD_DIR="$ROOT/build/adas_qnx"
 OBJ_DIR="$BUILD_DIR/obj"
 mkdir -p "$OBJ_DIR"
 
@@ -78,6 +80,6 @@ echo "[CXX] ADAS QNX Server v1.1"
     app/src/config.cpp \
     $OBJECTS \
     -lsocket -lm \
-    -o "$ROOT/adas_qnx_server_v1_1"
+    -o "$ROOT/adas_qnx_server"
 
-echo "Built: $ROOT/adas_qnx_server_v1_1"
+echo "Built: $ROOT/adas_qnx_server"

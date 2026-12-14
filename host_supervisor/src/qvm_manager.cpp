@@ -43,6 +43,7 @@ VmProcessState find_qvm_process(const std::string& config_path) {
 }
 
 void qvm_monitor(const Config& c) {
+
     bool agl_prev_known = false; 
     bool agl_prev_running = false;
     int agl_prev_pid = -1;

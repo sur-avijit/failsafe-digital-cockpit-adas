@@ -19,7 +19,9 @@ std::string read_file(const std::string& path) {
     return s.str();
 }
 
-std::string strval(const std::string& s, const std::string& key, const std::string& def) {
+std::string strval(const std::string& s, 
+                   const std::string& key, 
+                   const std::string& def) {
     
     std::string n = "\""+key+"\""; 
     size_t p = s.find(n);
@@ -28,20 +30,28 @@ std::string strval(const std::string& s, const std::string& key, const std::stri
        return def;
     }
     p = s.find('"',p+1); 
-    if(p == std::string::npos) return def;
-    
+    if(p == std::string::npos) { return def; }
+     
     size_t e = s.find('"',p+1); 
-    if(e == std::string::npos) return def;
+    if(e == std::string::npos) { return def; }
     return s.substr(p+1,e-p-1);
 }
 
-int intval(const std::string& s, const std::string& key, int def) {
-    std::string n="\""+key+"\""; size_t p=s.find(n);
-    if(p==std::string::npos || (p=s.find(':',p+n.size()))==std::string::npos) return def;
+int intval(const std::string& s, 
+           const std::string& key, 
+           int def) {
+   
+    std::string n="\""+key+"\""; 
+    size_t p=s.find(n);
+    
+    if(p == std::string::npos || (p=s.find(':',p+n.size())) == std::string::npos) {
+       return def;
+    }
     return std::atoi(s.c_str()+p+1);
 }
 
-bool load_config(const std::string& path, Config& c) {
+bool load_config(const std::string& path, 
+                 Config& c) {
 
     std::string s = read_file(path);
     if(s.empty()) { 

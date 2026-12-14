@@ -72,13 +72,13 @@ extern "C" {
 
 namespace adas {
 
-//Application-wide GPIO and decision thresholds used by multiple modules.
+// Application-wide GPIO and decision thresholds used by multiple modules.
 constexpr unsigned PIN_TRIG = 17;
 constexpr double WARNING_DISTANCE_CM = 50.0;
 constexpr double CRITICAL_DISTANCE_CM = 30.0;
 constexpr double JERK_EVENT_THRESHOLD = 4.0;  // SIMULATED motion only
 
-//HC-SR04 measurement types are shared by the GPIO driver and sensor pipeline.
+// HC-SR04 measurement types are shared by the GPIO driver and sensor pipeline.
 enum class HcMeasureStatus { OK, STUCK_HIGH, NO_RISE, PULSE_TIMEOUT, OUT_OF_RANGE };
 struct HcMeasurement {
   HcMeasureStatus status;
@@ -205,7 +205,7 @@ struct SupervisorClientConfig {
   bool sharedMemory;
 };
 
-//Process-wide state. Definitions are centralized in state.cpp.
+// Process-wide state. Definitions are centralized in state.cpp.
 extern GuestShmContext g_guestShm;
 extern int g_sensorChid, g_sensorCoid, g_ipcChid, g_ipcCoid;
 extern int g_watchdogChid, g_watchdogCoid;
@@ -224,7 +224,7 @@ extern uintptr_t g_gpioBase;
 extern uint64_t g_cyclesPerSecond;
 extern int g_mpuFd;
 
-//Shared utilities and module entry points.
+// Shared utilities and module entry points.
 uint64_t monotonicMs();
 bool initializeGpio();
 void setGpioLevel(unsigned pin, bool high);

@@ -21,13 +21,17 @@ void heartbeat_server(const Config& c) {
         return; 
     }
     logline("INFO","AGL heartbeat listener: "+c.host_ip+":"+std::to_string(c.hb_port),&c);
+    
     while(running) {
+    
         fd_set set; 
         FD_ZERO(&set); 
         FD_SET(srv,&set); 
         timeval tv = {1, 0};
-        if(select(srv+1,&set,NULL,NULL,&tv)<=0) continue;
-        int fd = accept(srv,NULL,NULL); if(fd<0) continue;
+        if(select(srv+1, &set, NULL, NULL, &tv) <= 0) { continue; }
+        int fd = accept(srv,NULL,NULL); 
+        if(fd < 0) { continue; }
+        
         if(!set_close_on_exec(fd)) {
             logline("ERROR","Could not set close-on-exec on accepted AGL heartbeat socket: "+std::string(strerror(errno)),&c);
             close(fd);
@@ -59,12 +63,15 @@ void heartbeat_server(const Config& c) {
     close(srv);
 }
 
+
 bool send_restart_cockpit(const Config& c) {
+
     int fd = socket_cloexec();
     if(fd < 0) { 
       logline("ERROR","Cannot create socket for RESTART_COCKPIT command",&c); 
       return false; 
     }
+
     timeval to = {c.socket_timeout,0};
     setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&to,sizeof(to));
     setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&to,sizeof(to));
@@ -77,10 +84,11 @@ bool send_restart_cockpit(const Config& c) {
         close(fd); 
         return false;
     }
+    
     unsigned long seq;
     { std::lock_guard<std::mutex> l(state_mutex); seq=++cockpit_restart_request_seq; }
-    std::string request_id="cockpit-restart-"+std::to_string((long long)time(NULL))+"-"+std::to_string(seq);
-    std::string req="{\"type\":\"AGL_COMMAND\",\"token\":\""+c.agl_token+"\",\"command\":\"RESTART_COCKPIT\",\"request_id\":\""+request_id+"\"}\n";
+    std::string request_id = "cockpit-restart-"+std::to_string((long long)time(NULL))+"-"+std::to_string(seq);
+    std::string req = "{\"type\":\"AGL_COMMAND\",\"token\":\""+c.agl_token+"\",\"command\":\"RESTART_COCKPIT\",\"request_id\":\""+request_id+"\"}\n";
     std::string response;
     bool ok = send_text(fd,req)&&recv_line(fd,response);
     close(fd);
@@ -99,11 +107,13 @@ bool send_restart_cockpit(const Config& c) {
 }
 
 bool send_shutdown_agl(const Config& c) {
+    
     int fd = socket_cloexec();
     if(fd < 0) { 
       logline("ERROR","Cannot create socket for SHUTDOWN_AGL command",&c); 
       return false; 
     }
+    
     timeval to = {c.socket_timeout,0};
     setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&to,sizeof(to));
     setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&to,sizeof(to));
@@ -115,6 +125,7 @@ bool send_shutdown_agl(const Config& c) {
         logline("ERROR","Could not connect to AGL Agent for SHUTDOWN_AGL",&c); close(fd); 
         return false;
     }
+    
     unsigned long seq;
     { std::lock_guard<std::mutex> l(state_mutex); seq=++shutdown_request_seq; }
     std::string request_id = "agl-shutdown-"+std::to_string((long long)time(NULL))+"-"+std::to_string(seq);

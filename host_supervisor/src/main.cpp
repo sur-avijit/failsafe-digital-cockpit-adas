@@ -10,6 +10,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 
+
 #include "supervisor.hpp"
 
 int main(int argc,char** argv) {
@@ -76,8 +77,8 @@ int main(int argc,char** argv) {
     bool automatic_recovery_latched = false;
     bool dashboard_app_restart_attempted = false;
     
-    // AGL shutdown-transition tracking.
-    // An initially STOPPED guest must never trigger automatic startup.
+    //AGL shutdown-transition tracking.
+    //An initially STOPPED guest must never trigger automatic startup.
     bool agl_qvm_state_known = false;
     bool agl_qvm_was_running = false;
     double agl_shutdown_detected_at = -1.0;
@@ -90,9 +91,10 @@ int main(int argc,char** argv) {
         time_t now = time(NULL);
         double mono = monotonic_seconds();
         
-        // Observe AGL QVM state in the main supervisor loop.
-        // Only a positively observed RUNNING -> STOPPED transition
-        // can initiate stopped-guest recovery.
+        /* Observe AGL QVM state in the main supervisor loop.
+         * Only a positively observed RUNNING -> STOPPED transition
+         * an initiate stopped-guest recovery
+         */
         VmProcessState agl_vm_state = find_qvm_process(c.agl_qvm_config);
 
         if (agl_vm_state.query_ok) {
@@ -127,8 +129,8 @@ int main(int argc,char** argv) {
             agl_qvm_was_running = agl_vm_state.found;
         }
 
-        // Start AGL only after a previously observed shutdown and expiry
-        // of the configured cooldown period.
+        //Start AGL only after a previously observed shutdown and expiry
+        //of the configured cooldown period.
         if (agl_shutdown_detected_at >= 0.0 &&
             !agl_shutdown_recovery_attempted &&
             mono >= 0.0 &&
@@ -199,8 +201,8 @@ int main(int argc,char** argv) {
             dashboard_unhealthy_previous = !dashboard_healthy;
         }
 
-        // Application-level recovery is reserved for Dashboard-only failure
-        // while the AGL Agent remains healthy and responsive.
+        //Application-level recovery is reserved for Dashboard-only failure
+        //while the AGL Agent remains healthy and responsive.
         if(agent_healthy && !dashboard_healthy) {
         
         
@@ -228,8 +230,9 @@ int main(int argc,char** argv) {
             }
         }
 
-        // Guest-level recovery requires BOTH independent health channels to
-        // be unhealthy continuously for the configured grace period.
+        /* Guest-level recovery requires BOTH independent health channels to
+         * be unhealthy continuously for the configured grace period.
+         */         
         //if(!agent_healthy && !dashboard_healthy) {
         if(agl_vm_state.query_ok && agl_vm_state.found && !agent_healthy && !dashboard_healthy) {
    
