@@ -64,6 +64,18 @@ The platform consists of three primary execution environments:
 | Communication | TCP/IP and Shared Memory |
 | Hardware Interfaces | I²C and GPIO |
 
+## QNX SDP 8.0 API Usage
+
+The project uses QNX Neutrino RTOS and QNX Hypervisor APIs
+for native message passing, interrupt handling, shared-memory
+communication, hardware access and I²C device control.
+
+For a detailed list of the QNX APIs used, their purpose and
+corresponding source-code locations, refer to:
+
+[QNX SDP 8.0 API Usage](docs/QNX_SDP_8.0_API_USAGE.md).
+
+
 ## Repository Structure
 
 The repository is organized into independent modules to keep the ADAS application, Digital Cockpit integration, Host Supervisor, and hypervisor configuration separate.
