@@ -28,10 +28,10 @@ class AdasConfig {
   });
 
   factory AdasConfig.fromJson(Map<String, dynamic> json) {
+  
     final transport = _asMap(json['transport'], 'transport');
     final tcp = _asMap(transport['tcp'], 'transport.tcp');
     final data = _asMap(json['data'], 'data');
-
     final type = transport['type'];
 
     if (type != 'tcp' && type != 'simulator') {

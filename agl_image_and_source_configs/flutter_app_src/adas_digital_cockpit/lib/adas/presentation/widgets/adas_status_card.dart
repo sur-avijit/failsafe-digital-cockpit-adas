@@ -43,7 +43,7 @@ class AdasStatusCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // Compact title and icon
+            //Compact title and icon
             Row(
               children: [
                 Icon(icon, color: color, size: 18),
@@ -63,7 +63,7 @@ class AdasStatusCard extends StatelessWidget {
               ],
             ),
 
-            // Status value
+            //Status value
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
@@ -77,7 +77,7 @@ class AdasStatusCard extends StatelessWidget {
               ),
             ),
 
-            // Subtitle
+            //Subtitle
             Text(
               subtitle,
               maxLines: 1,

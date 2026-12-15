@@ -43,7 +43,7 @@ enum SensorStatus {
   unavailable,
 }
 
-/// Origin of a sensor value reported by the QNX ADAS node.
+///Origin of a sensor value reported by the QNX ADAS node.
 enum SensorSource {
   real,
   simulated,
@@ -71,7 +71,7 @@ enum MotionEvent {
   unavailable,
 }
 
-/// Common application-level telemetry model used by simulator and TCP transports.
+///Common application-level telemetry model used by simulator and TCP transports.
 
 class AdasData {
   final int version;

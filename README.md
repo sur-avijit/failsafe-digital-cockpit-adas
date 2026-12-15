@@ -6,7 +6,7 @@ A virtualized automotive platform developed on **Raspberry Pi 5 (8GB) using QNX 
 
 Failsafe Digital Cockpit & ADAS demonstrates a resilient automotive computing architecture using QNX Hypervisor. The platform hosts independent QNX and Automotive Grade Linux (AGL) guest virtual machines, each responsible for specific automotive workloads.
 
-The QNX guest runs the ADAS server, which interfaces with external sensors and processes sensor data. The AGL guest runs the Flutter-based Digital Cockpit application and a Python Heartbeat Agent. The Digital Cockpit displays ADAS information received from the QNX guest.
+The QNX guest runs the ADAS server which interfaces with external sensors and processes sensor data. The AGL guest runs the Flutter-based Digital Cockpit application and a Python based Heartbeat Agent. The Digital Cockpit displays ADAS information received from the QNX guest.
 
 A Host Supervisor running on the QNX Hypervisor host monitors system availability and coordinates application-level and virtual machine-level recovery.
 
@@ -32,7 +32,7 @@ The platform consists of three primary execution environments:
 
 ### 3. AGL Guest – Digital Cockpit
 
-- Runs Automotive Grade Linux (AGL).
+- Runs Automotive Grade Linux (AGL unagi).
 - Hosts the Flutter-based Digital Cockpit application.
 - Runs a Python Heartbeat Agent.
 - Receives ADAS telemetry from the QNX guest over TCP through guest-to-guest networking.
@@ -42,7 +42,7 @@ The platform consists of three primary execution environments:
 
 - **Automotive Virtualization:** QNX Hypervisor hosting independent QNX and AGL guest environments.
 - **ADAS Sensor Integration:** Hardware interfacing through I²C and GPIO passthrough.
-- **Digital Cockpit:** Flutter-based instrument cluster displaying ADAS information.
+- **Digital Cockpit:** Flutter-based Digital Cockpit displaying ADAS information.
 - **Inter-VM Communication:** TCP-based guest-to-guest communication for ADAS telemetry.
 - **Flexible ADAS Status Transport:** TCP and shared-memory communication support between the QNX guest and hypervisor host.
 - **Application-Level Recovery:** Automatic recovery of the Digital Cockpit application without restarting the AGL guest.
@@ -52,11 +52,11 @@ The platform consists of three primary execution environments:
 
 | Component | Technology |
 |---|---|
-| Hardware Platform | Raspberry Pi 5B,8GB RAM |
+| Hardware Platform | Raspberry Pi 5B, 8 GB RAM |
 | Hypervisor | QNX Hypervisor |
 | QNX Development Environment | QNX SDP 8.0 |
 | Automotive Guest OS | Automotive Grade Linux (AGL) |
-| QNX Guest OS |
+| QNX Guest OS | QNX Neutrino RTOS 8.0 |
 | ADAS Server | C / C++ |
 | Digital Cockpit | Flutter / Dart |
 | Heartbeat Agent | Python |
@@ -85,7 +85,12 @@ failsafe_digital_cockpit_adas/
 │   └── AGL build configuration, Flutter application and agent
 │
 ├── qnx_hypervisor_configs/
-│   └── QNX Hypervisor guest and build configurations
+│   ├── build_configs/
+│   │   └── QNX_SDP8.0/
+│   │       └── bsp/
+│   └── qvmconf/
+│       ├── agl_guest.qvmconf
+│       └── qnx8_arm64_guest.qvmconf
 │
 ├── hardware/
 │   └── Hardware-related documentation and resources
@@ -104,9 +109,8 @@ Refer to the respective module documentation before building or running a compon
 |---|---|---|
 | `adas_qnx_server/` | QNX ADAS server | Refer to its README and build instructions |
 | `host_supervisor/` | QNX Host Supervisor | Refer to its README and build instructions |
-| `agl_image_and_source_configs/` | AGL image configuration and Digital Cockpit integration | Refer to its AGL build instructions |
-
-The `qnx_hypervisor_configs/` directory contains the hypervisor-related build configurations and guest VM configuration files.
+| `agl_image_and_source_configs/` | AGL image configuration and Digital Cockpit integration | Refer to `AGL_BUILD_INSTRUCTIONS.md` |
+| `qnx_hypervisor_configs/` | QNX Hypervisor BSP build configuration and guest VM configuration files | See `qnx_hypervisor_configs/build_configs/QNX_SDP8.0/bsp/` for BSP-related configuration and `qnx_hypervisor_configs/qvmconf/` for the AGL and QNX guest definitions |
 
 **Note:** The root README describes the overall platform. Detailed module-specific setup, dependencies, build commands, configuration, and execution procedures are maintained within the respective module directories.
 
