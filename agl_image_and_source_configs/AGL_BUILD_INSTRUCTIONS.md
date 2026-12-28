@@ -206,3 +206,8 @@ The dashboard is viewed through the established AGL guest display path:
         |
         v
     Ubuntu Development Machine
+    
+    
+## Python heartbeat Agent deployment
+
+For installation and configuration of the Python Heartbeat Agent on the AGL guest, refer to [`agl_agent/README.md`](agl_agent/README.md).    

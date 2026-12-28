@@ -1,5 +1,5 @@
 [Unit]
-Description=AGL Host Supervisor Heartbeat Agent v0.1
+Description=AGL Host Supervisor Heartbeat Agent v1.0
 After=network-online.target
 Wants=network-online.target
 
