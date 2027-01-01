@@ -1,0 +1,8 @@
+{
+  "transport": {
+    "type": "simulator",
+  },
+  "data": {
+    "staleTimeoutSeconds": 2
+  }
+}

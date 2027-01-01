@@ -1,0 +1,8 @@
+{
+  "transport": {
+    "type": "sharedMemory",
+  },
+  "data": {
+    "staleTimeoutSeconds": 2
+  }
+}

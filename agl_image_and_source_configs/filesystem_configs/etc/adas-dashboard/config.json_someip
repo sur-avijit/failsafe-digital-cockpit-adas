@@ -1,0 +1,11 @@
+{
+  "transport": {
+    "type": "someip",
+    "someip": {
+      "socketPath": "/run/adas_someip/telemetry.sock",
+      "reconnectIntervalSeconds": 2,
+      "connectTimeoutSeconds": 3
+    }
+  },
+  "data": { "staleTimeoutSeconds": 2 }
+}
